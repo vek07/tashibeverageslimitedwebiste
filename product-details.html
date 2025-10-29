@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Tashi Beverages</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .back-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .product-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .product-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .product-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a202c;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .category-badge {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .availability {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            color: #28a745;
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .original-price {
+            font-size: 1.2rem;
+            text-decoration: line-through;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .volume {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .details-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #eee;
+        }
+
+        .details-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .detail-card {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .detail-card h3 {
+            font-size: 0.95rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-card p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .related-products {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 2px solid #eee;
+        }
+
+        .related-products h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #1a202c;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .related-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .related-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .related-info {
+            padding: 1rem;
+        }
+
+        .related-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .related-price {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .product-header {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .product-image {
+                height: 300px;
+                font-size: 3rem;
+            }
+
+            .product-info h1 {
+                font-size: 1.8rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .product-container {
+                padding: 1rem;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .back-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fas fa-wine-bottle"></i>
+            Tashi Beverages
+        </a>
+        <a href="index.html#products" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to Products
+        </a>
+    </div>
+
+    <div class="container">
+        <div class="product-container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / 
+                <a href="index.html#products">Products</a> / 
+                <span id="breadcrumbName">Product</span>
+            </div>
+
+            <div class="product-header">
+                <div class="product-image" id="productImage">🥤</div>
+                <div class="product-info">
+                    <h1 id="productName">Product Name</h1>
+                    <div class="product-meta">
+                        <span class="category-badge" id="productCategory">Category</span>
+                        <div class="availability">
+                            <i class="fas fa-check-circle"></i>
+                            <span>In Stock</span>
+                        </div>
+                    </div>
+
+                    <div class="price-section">
+                        <div class="original-price" id="originalPrice" style="display: none;">Nu. 0</div>
+                        <div class="price" id="productPrice">Nu. 0</div>
+                        <div class="volume" id="productVolume">Volume</div>
+                    </div>
+
+                    <p class="description" id="productDescription">Product description</p>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="addToCart()">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        <button class="btn btn-secondary" onclick="addToWishlist()">
+                            <i class="fas fa-heart"></i> Wishlist
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <h2>Product Details</h2>
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <h3><i class="fas fa-cube"></i> Product Type</h3>
+                        <p id="detailType">Beverage</p>
+                    </div>
+                    <div class="detail-card">
+                        <h3><i class="fas fa-droplet"></i> Volume</h3>
+                        <p id="detailVolume">Size information</p>
+                    </div>
+                    <div class="detail-card">
+                        <h3><i class="fas fa-leaf"></i> Ingredients</h3>
+                        <p id="detailIngredients">Natural flavors and pure water</p>
+                    </div>
+                    <div class="detail-card">
+                        <h3><i class="fas fa-shield"></i> Quality Assurance</h3>
+                        <p id="detailQuality">Meets all international standards</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="related-products">
+            <h2>You Might Also Like</h2>
+            <div class="related-grid" id="relatedGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        const productData = {
+            'soft-drinks': {
+                'coca-cola-classic': {
+                    name: 'Coca-Cola Classic',
+                    price: 'Nu. 25',
+                    originalPrice: 'Nu. 30',
+                    volume: '330ml',
+                    description: 'The original and iconic cola taste that has delighted consumers worldwide for generations. Coca-Cola Classic delivers the perfect balance of refreshment and taste.',
+                    emoj: '🥤',
+                    type: 'Soft Drink',
+                    ingredients: 'Carbonated water, high fructose corn syrup, caramel coloring, phosphoric acid, caffeine',
+                    quality: 'ISO 9001 Certified, FDA Approved',
+                    category: 'Soft Drinks'
+                },
+                'fanta-orange': {
+                    name: 'Fanta Orange',
+                    price: 'Nu. 22',
+                    originalPrice: 'Nu. 27',
+                    volume: '330ml',
+                    description: 'Bursting with real orange flavor and vibrant taste. Fanta Orange brings fun and excitement to every sip with its bright, refreshing orange essence.',
+                    emoji: '🍊',
+                    type: 'Soft Drink',
+                    ingredients: 'Carbonated water, high fructose corn syrup, orange juice concentrate, artificial flavors',
+                    quality: 'ISO 9001 Certified, FDA Approved',
+                    category: 'Soft Drinks'
+                },
+                'sprite-lemon-lime': {
+                    name: 'Sprite Lemon-Lime',
+                    price: 'Nu. 22',
+                    originalPrice: 'Nu. 27',
+                    volume: '330ml',
+                    description: 'Crisp lemon-lime taste that refreshes and invigorates. Sprite delivers pure, clean refreshment with its signature citrus blend.',
+                    emoji: '🍋',
+                    type: 'Soft Drink',
+                    ingredients: 'Carbonated water, high fructose corn syrup, citric acid, lemon and lime flavors',
+                    quality: 'ISO 9001 Certified, FDA Approved',
+                    category: 'Soft Drinks'
+                }
+            },
+            'energy-drinks': {
+                'charge-energy': {
+                    name: 'Charge Energy Drink',
+                    price: 'Nu. 60',
+                    originalPrice: 'Nu. 75',
+                    volume: '250ml',
+                    description: 'Energy drink with a unique blend of ingredients designed to boost your energy and enhance your performance. Perfect for active lifestyles.',
+                    emoji: '⚡',
+                    type: 'Energy Drink',
+                    ingredients: 'Taurine, caffeine, B vitamins, guarana extract, sugar',
+                    quality: 'ISO 9001 Certified, FDA Approved',
+                    category: 'Energy Drinks'
+                }
+            },
+            'packaged-drinking-water': {
+                'kinley-water': {
+                    name: 'Kinley Water',
+                    price: 'Nu. 5',
+                    volume: '500ml',
+                    description: 'Pure spring water from pristine Himalayan springs. Kinley ensures the highest quality drinking water with essential minerals for your health.',
+                    emoji: '💧',
+                    type: 'Mineral Water',
+                    ingredients: 'Pure spring water with natural minerals',
+                    quality: 'ISO 22000 Certified, WHO Standards',
+                    category: 'Water'
+                },
+                'sparkling-water': {
+                    name: 'Sparkling Water',
+                    price: 'Nu. 25',
+                    originalPrice: 'Nu. 32',
+                    volume: '500ml',
+                    description: 'Naturally carbonated mineral water with a refreshing fizz. Perfect for those looking for a healthier alternative to sugary drinks.',
+                    emoji: '✨',
+                    type: 'Sparkling Water',
+                    ingredients: 'Pure mineral water with natural carbonation',
+                    quality: 'ISO 22000 Certified, WHO Standards',
+                    category: 'Water'
+                }
+            }
+        };
+
+        function getProductFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                category: params.get('category'),
+                id: params.get('id')
+            };
+        }
+
+        function displayProduct() {
+            const { category, id } = getProductFromUrl();
+            
+            if (!category || !id || !productData[category] || !productData[category][id]) {
+                document.body.innerHTML = '<div style="text-align: center; padding: 4rem; font-size: 1.5rem; color: #666;"><p>Product not found.</p><a href="index.html" style="color: #667eea; text-decoration: none;">Back to Home</a></div>';
+                return;
+            }
+
+            const product = productData[category][id];
+
+            document.getElementById('productImage').textContent = product.emoji;
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('breadcrumbName').textContent = product.name;
+            document.getElementById('productCategory').textContent = product.category;
+            document.getElementById('productPrice').textContent = product.price;
+            document.getElementById('productVolume').textContent = product.volume;
+            document.getElementById('productDescription').textContent = product.description;
+            document.getElementById('detailType').textContent = product.type;
+            document.getElementById('detailVolume').textContent = product.volume;
+            document.getElementById('detailIngredients').textContent = product.ingredients;
+            document.getElementById('detailQuality').textContent = product.quality;
+
+            if (product.originalPrice) {
+                document.getElementById('originalPrice').style.display = 'block';
+                document.getElementById('originalPrice').textContent = product.originalPrice;
+            }
+
+            displayRelatedProducts(category, id);
+        }
+
+        function displayRelatedProducts(currentCategory, currentId) {
+            const relatedGrid = document.getElementById('relatedGrid');
+            const categoryData = productData[currentCategory];
+            
+            relatedGrid.innerHTML = '';
+            
+            Object.entries(categoryData).forEach(([id, product]) => {
+                if (id !== currentId) {
+                    const card = document.createElement('a');
+                    card.href = `product-details.html?category=${currentCategory}&id=${id}`;
+                    card.className = 'related-card';
+                    card.innerHTML = `
+                        <div class="related-image">${product.emoji}</div>
+                        <div class="related-info">
+                            <h4>${product.name}</h4>
+                            <div class="related-price">${product.price}</div>
+                        </div>
+                    `;
+                    relatedGrid.appendChild(card);
+                }
+            });
+        }
+
+        function addToCart() {
+            alert('Added to cart! (Shopping cart feature coming soon)');
+        }
+
+        function addToWishlist() {
+            alert('Added to wishlist! (Wishlist feature coming soon)');
+        }
+
+        document.addEventListener('DOMContentLoaded', displayProduct);
+    </script>
+</body>
+</html>
